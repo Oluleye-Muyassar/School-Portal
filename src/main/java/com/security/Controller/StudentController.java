@@ -7,6 +7,7 @@ import com.security.Model.Role;
 import com.security.Model.User;
 import com.security.Repo.UserRepo;
 import com.security.security.UserPrincipal;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.AccessDeniedException;
@@ -32,7 +33,7 @@ public class StudentController {
     }
 
     @PutMapping("/me")
-    public ResponseEntity<UserResponse> updateProfile(@AuthenticationPrincipal UserPrincipal principal, UpdateProfileRequest updateProfileRequest){
+    public ResponseEntity<UserResponse> updateProfile(@AuthenticationPrincipal UserPrincipal principal, @Valid @RequestBody UpdateProfileRequest updateProfileRequest){
         User user = principal.getUser();
         user.setFirstName(updateProfileRequest.firstName());
         user.setLastName(updateProfileRequest.lastName());
@@ -66,7 +67,7 @@ public class StudentController {
 
     @PutMapping("/{id}")
     @PreAuthorize("#id == principal.getUser.id or hasRole('ADMIN')")
-    public ResponseEntity<UserResponse> updateRequest(@PathVariable Long id, @AuthenticationPrincipal UserPrincipal principal, UpdateProfileRequest request){
+    public ResponseEntity<UserResponse> updateRequest(@PathVariable Long id, @AuthenticationPrincipal UserPrincipal principal, @Valid @RequestBody UpdateProfileRequest request){
         User user = userRepo.findById(id).orElseThrow(()-> new RuntimeException("Student not found "));
 
         user.setFirstName(request.firstName());

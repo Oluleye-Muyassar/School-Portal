@@ -9,6 +9,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -30,7 +31,7 @@ public class TeacherController {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/{id}/promote")
+    @PutMapping("/{id}/promote")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponse> promoteToAdmin(@PathVariable long id) {
         User teacher = repo.findById(id).orElseThrow(() -> new RuntimeException("teacher not found"));
@@ -44,7 +45,7 @@ public class TeacherController {
         return ResponseEntity.ok(mapToUserResponse(promoted));
     }
 
-    @GetMapping("{id}/demote")
+    @PutMapping("/{id}/demote")
     @PreAuthorize("hasRole('ADMIN')")
     public ResponseEntity<UserResponse> demoteToTeacher(@PathVariable long id) {
         User admin = repo.findById(id).orElseThrow(() -> new RuntimeException("admin not found"));
@@ -63,10 +64,10 @@ public class TeacherController {
         private UserResponse mapToUserResponse (User user){
             return new UserResponse(
                     user.getId(),
+                    user.getEmail(),
                     user.getFirstName(),
                     user.getLastName(),
-                    user.getEmail(),
-                    user.getPassword(),
+                    user.getFirstName() + " " + user.getLastName(),
                     user.getRole().name(),
                     user.isEnabled(),
                     user.getProvider().name(),

@@ -20,14 +20,11 @@ public record RegisterRequest(
         String email,
 
         @NotBlank(message = "password is required")
-        @jakarta.validation.constraints.Size(min = 6, message = "password must be at least 8 characters")
-        String password,
-
-        @NotBlank(message = "role is required")
-        String role
+        @jakarta.validation.constraints.Size(min = 8, message = "password must be at least 8 characters")
+        String password
     ) implements Serializable {
 
     public Role toRole () {
-        return Role.valueOf(role.toUpperCase());
+        return Role.STUDENT;
     }
 }

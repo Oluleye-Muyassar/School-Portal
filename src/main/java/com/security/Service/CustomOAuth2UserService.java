@@ -75,7 +75,7 @@ public class CustomOAuth2UserService extends DefaultOAuth2UserService {
             existingUser.linkProvider(provider,oAuth2UserInfo.getId(),oAuth2UserInfo.getImageUrl());
         }
 
-        if(existingUser.getImageUrl() != null && !existingUser.getImageUrl().isEmpty()) {
+        if(oAuth2UserInfo.getImageUrl() != null && !oAuth2UserInfo.getImageUrl().isEmpty()) {
             existingUser.setImageUrl(oAuth2UserInfo.getImageUrl());
         }
 
