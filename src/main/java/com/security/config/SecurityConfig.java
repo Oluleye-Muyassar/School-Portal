@@ -48,15 +48,15 @@ public class SecurityConfig {
                                 "/api/users/**").hasRole("ADMIN").anyRequest().authenticated()).sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)).
                 formLogin(form -> form.loginPage("/login").
                         loginProcessingUrl("/api/auth/form-login").
-                        defaultSuccessUrl("/api/students/me").permitAll())//.
-                //oauth2Login(oauth2 -> oauth2.loginPage("/login").
-                        //authorizationEndpoint(auth ->
-                                //auth.baseUri("/oauth2/authorization")).
-                        //redirectionEndpoint(redirect->
-                                //redirect.baseUri("/login/oauth2/code/*")).
-                        //userInfoEndpoint(userInfo ->userInfo.userService(oAuth2UserService)).
-                        //successHandler(oAuth2LoginSuccessHandler).
-                        //failureHandler(oAuth2LoginFailureHandler)).authenticationProvider(authenticationProvider()).
+                        defaultSuccessUrl("/api/students/me").permitAll()).
+                oauth2Login(oauth2 -> oauth2
+                        .loginPage("/login")
+                        .authorizationEndpoint(auth -> auth.baseUri("/oauth2/authorization"))
+                        .redirectionEndpoint(redirect -> redirect.baseUri("/login/oauth2/code/*"))
+                        .userInfoEndpoint(userInfo -> userInfo.userService(oAuth2UserService))
+                        .successHandler(oAuth2LoginSuccessHandler)
+                        .failureHandler(oAuth2LoginFailureHandler))
+                .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthenticationFilter, org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter.class).
                 logout(logout -> logout.logoutUrl("/api/auth/logout").logoutSuccessUrl("/login").deleteCookies("JSESSIONID").permitAll());
 

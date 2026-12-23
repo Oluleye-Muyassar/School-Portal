@@ -28,7 +28,7 @@ public class AdminController {
                 toLong(stats[2]),
                 toLong(stats[3]),
                 toLong(stats[4]),
-                toLong(stats[6]),
+                toLong(stats[5]),
                 toLong(stats[6])));
     }
 
@@ -74,10 +74,10 @@ public class AdminController {
 
         return new UserResponse(
                 user.getId(),
+                user.getEmail(),
                 user.getFirstName(),
                 user.getLastName(),
-                user.getEmail(),
-                user.getPassword(),
+                user.getFirstName() + " " + user.getLastName(),
                 user.getRole().name(),
                 user.isEnabled(),
                 user.getProvider().name(),
